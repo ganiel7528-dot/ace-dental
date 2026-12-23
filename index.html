@@ -221,6 +221,118 @@
       }
     }
 
+    /* Holiday notice */
+    .holiday-notice {
+      margin-top: 18px;
+    }
+
+    .holiday-notice-inner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f5e59 0%, #09413d 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 6px;
+    }
+
+    .holiday-notice-inner::after {
+      content: "🎄";
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 92px;
+      line-height: 1;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .holiday-notice-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .holiday-notice-tag {
+      display: inline-flex;
+      align-items: center;
+      background: #c98a3c;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .holiday-notice-period {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .holiday-notice-title {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(18px, 3vw, 23px);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .holiday-notice-title strong {
+      color: #ffd58a;
+    }
+
+    .holiday-notice-detail {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+      position: relative;
+      z-index: 1;
+    }
+
+    .holiday-notice-detail strong {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .holiday-notice-detail .note {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .holiday-notice-foot {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+      position: relative;
+      z-index: 1;
+    }
+
+    .holiday-notice-foot a {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @media (min-width: 760px) {
+      .holiday-notice-inner {
+        padding: 24px 30px;
+        gap: 8px;
+      }
+
+      .holiday-notice-inner::after {
+        right: 28px;
+        font-size: 118px;
+      }
+    }
+
     /* Hero */
     .hero {
       padding: 28px 0 24px;
@@ -792,9 +904,27 @@
     }
 
     @media (prefers-color-scheme: dark) {
-      .hours-row.highlight {
+      .hours-row.highlight,
+      .hours-row.holiday-row {
         color: var(--text);
       }
+    }
+
+    .hours-row.holiday-row {
+      background: var(--brand-soft);
+      color: var(--brand-deep);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      font-weight: 600;
+    }
+
+    .hours-row.holiday-row span:first-child {
+      font-weight: 700;
+    }
+
+    .hours-row.holiday-row span:last-child {
+      font-size: 13px;
     }
 
     .hours-row span:first-child {
@@ -903,6 +1033,21 @@
   </header>
 
   <main id="top" class="wrap">
+    <section class="holiday-notice" aria-label="휴진 안내">
+      <div class="holiday-notice-inner">
+        <div class="holiday-notice-head">
+          <span class="holiday-notice-tag">📢 휴진 안내</span>
+          <span class="holiday-notice-period">크리스마스 연휴</span>
+        </div>
+        <p class="holiday-notice-title">12월 25일(금, 성탄절) · 12월 26일(토) <strong>휴진</strong>합니다</p>
+        <p class="holiday-notice-detail">
+          <strong>12월 28일(월) 오전 10시</strong>부터 정상 진료합니다.
+          <span class="note">(12월 27일 일요일은 정기 휴무)</span>
+        </p>
+        <p class="holiday-notice-foot">따뜻한 성탄절 보내세요! · 문의 <a href="tel:031-274-7522">031-274-7522</a></p>
+      </div>
+    </section>
+
     <section class="hero">
       <div class="hero-card">
         <div>
@@ -1272,6 +1417,10 @@
 
       <div class="hours-card">
         <div class="hours-table">
+          <div class="hours-row holiday-row">
+            <span>🎄 크리스마스 연휴 휴진 안내</span>
+            <span>12월 25일(금) · 12월 26일(토) 휴진 → 12월 28일(월) 오전 10시부터 정상 진료</span>
+          </div>
           <div class="hours-row">
             <span>월 · 화 · 수 · 금요일</span>
             <span>오전 10:00 ~ 오후 7:00</span>
